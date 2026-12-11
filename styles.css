@@ -457,3 +457,9 @@ p { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* full screenshots inside write-ups, shown uncropped */
+.article .shot { margin: 32px 0 0; }
+.article .shot img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); }
+.article .shot-narrow img { max-width: 360px; margin: 0 auto; }
+.article .shot figcaption { margin-top: 10px; font-size: 0.86em; color: var(--muted, inherit); opacity: 0.8; text-align: center; }

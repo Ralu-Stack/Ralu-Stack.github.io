@@ -49,7 +49,7 @@
       <h2>About</h2>
       <div class="prose">
       <p>
-        I'm a second-year Computer Engineering student at the University of British Columbia. This term I'm working with RISC-V assembly and SystemVerilog on a DE10-Lite FPGA board, and building a web app in Java with a team of classmates.
+        I'm a second-year Computer Engineering student at the University of British Columbia. This term I worked with RISC-V assembly and SystemVerilog on a DE10-Lite FPGA board, building up to an 8-bit CPU, and built the analytics back end of a gym-busyness web app with a team of classmates.
       </p>
       <p>
         Outside of class I run a Raspberry Pi home server with six containerized services that my family uses every day. I've also competed in programming contests like MIT Battlecode, where my team placed second in the high school division in 2022, and Battlesnake.
@@ -75,7 +75,7 @@
       <dt>Tools</dt>
       <dd>
         <ul class="tags">
-          <li>Linux</li><li>Docker</li><li>Git/GitHub</li><li>SSH</li><li>PowerShell</li><li>Portainer</li><li>Tailscale</li><li>IntelliJ</li><li>VS Code</li>
+          <li>Linux</li><li>Docker</li><li>Git/GitHub</li><li>SSH</li><li>PowerShell</li><li>AWS (Lambda, DynamoDB, Cognito)</li><li>JUnit</li><li>Gradle</li><li>Portainer</li><li>Tailscale</li><li>IntelliJ</li><li>VS Code</li>
         </ul>
       </dd>
     </dl>
@@ -101,11 +101,12 @@
 
       <article class="project">
         <div class="project-head">
-          <h3>Spottr</h3>
-          <span class="status">In progress</span>
+          <h3><a href="articles/proj-5.html">Spottr</a></h3>
         </div>
-        <p>A web app that shows how busy the UBC Rec North gym is before you walk over. Built with a team of classmates for CPEN 221. I'm a developer on the team, co-wrote the requirements document, and own the acceptance testing plan that verifies each requirement.</p>
-        <ul class="tags"><li>Web app</li><li>Requirements</li><li>Acceptance testing</li><li>Team project</li></ul>
+        <p>A web app that shows how busy the UBC Rec North gym is before you walk over, built by a team of five for CPEN 221 and demoed live in class. I built the Java analytics back end: a 1–10 busyness score for the whole gym, each muscle group and each machine, using capacities based on Rec North's equipment counts, plus a graph of the last two hours and a prediction for the next two, the best times to train, and less busy alternatives when a machine is packed.</p>
+        <p>I also connected the analytics and check-in routes to the web client so the app worked end to end, added email verification at sign-up to stop fake accounts, and wrote the acceptance testing plan that maps every requirement to a test. The server runs on AWS Lambda with DynamoDB and Cognito, and its JUnit suite grew to over 300 passing tests.</p>
+        <ul class="tags"><li>Java</li><li>TypeScript</li><li>AWS Lambda</li><li>DynamoDB</li><li>JUnit</li><li>Team project</li></ul>
+        <a class="more" href="articles/proj-5.html">Read the write-up</a>
     <div class="shots shots-1">
       <svg class="figure" viewBox="0 0 420 236" role="img" aria-label="Illustration of gym busyness through a day, shown as bars">
         <g fill="#3b3a36">

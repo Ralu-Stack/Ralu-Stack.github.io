@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Spottr: a web app that shows how busy UBC's Rec North gym is, and the analytics back end behind it">
+<meta name="theme-color" content="#1c1d1e">
+<title>Spottr - Ralu Chineme</title>
+<link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="nav-name" href="../index.html">Ralu Chineme</a>
+    <nav aria-label="Sections">
+      <ul class="nav-links">
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li><a href="../index.html#education">Education</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<article class="article">
+  <a class="back" href="../index.html#projects">Back to projects</a>
+  <h1>Spottr</h1>
+  <p class="article-sub"><span>A gym busyness app for UBC's Rec North, built by a team of five for CPEN 221</span></p>
+
+  <div class="prose">
+    <p>
+      Ever since Rec North opened, the gym has been packed. More people means longer waits for machines, and if you're new to the gym, a crowded floor makes it even more intimidating. The only ways to know how busy it was were to walk over and see, or text a friend who was already there. Spottr fixes that. You open it and see how busy the gym is right now, how busy it's going to be over the next couple of hours, and when the quietest time to go is.
+    </p>
+    <p>
+      It works off check-ins. When you get to the gym, you check in with the workout you're doing and how long you'll be there. Since every workout is made of exercises tagged with a muscle group and a machine, the app knows not just how many people are in the gym, but what they're training and which machines they're on.
+    </p>
+  </div>
+
+  <figure class="shot shot-narrow">
+    <img src="../images/spottr-checkin.jpg" alt="Spottr check-in screen with a workout picker and a workout-length wheel" loading="lazy">
+    <figcaption>Checking in with a workout and how long you'll be there</figcaption>
+  </figure>
+
+  <div class="prose">
+    <h2>My part: the analytics</h2>
+    <p>
+      I owned the analytics side of the back end, which is everything that turns raw check-ins into numbers people can actually use. The back end is Java running on AWS Lambda, with the data stored in DynamoDB.
+    </p>
+    <p>
+      The main number is a busyness score from 1 to 10. It's basically how full the gym is compared to what it can hold: the number of people checked in, divided by the capacity, scaled out of 10 and rounded up. That way any crowd at all bumps the score, and it's capped so it never goes below 1 or above 10. You can see it for the whole gym, for a muscle group like chest, or for one machine. Getting the capacities right mattered a lot, so instead of a made-up number I based them on Rec North's actual equipment list. The whole gym counts as 150, and each machine is its number of units times three, since people only spend part of their workout on any one machine.
+    </p>
+  </div>
+
+  <figure class="shot">
+    <img src="../images/spottr-graph.jpg" alt="Spottr home screen showing a busyness score of 4 out of 10 and a graph of recorded and predicted busyness" loading="lazy">
+    <figcaption>The score and the graph: green bars are what already happened, the orange line is the prediction</figcaption>
+  </figure>
+
+  <div class="prose">
+    <p>
+      The graph shows the last two hours in 30-minute steps, plus a prediction for the next two. For each future time, the prediction takes the bigger of two things: how many people who are checked in right now said they'd still be there, and how busy the gym usually is at that time based on past days. The second part only uses check-ins that have already finished, so someone checking in right now doesn't skew the average.
+    </p>
+    <p>
+      I also built the "best time to train" card. It splits the day into one-hour slots during opening hours, averages how busy each one has been, and suggests the quietest hour and the quietest day of the week. It waits until there are 14 days of history so it isn't guessing off one weird week. On top of that, there's a popular equipment list for the day, and if a machine in your workout scores 7 or higher, it suggests up to three less busy machines that hit the same muscle.
+    </p>
+  </div>
+
+  <figure class="shot">
+    <img src="../images/spottr-best-time.jpg" alt="Best time to train card showing 9 to 10 AM and Saturday, above a ranked list of popular equipment" loading="lazy">
+    <figcaption>Best time to train and today's popular equipment (shown here with sample data)</figcaption>
+  </figure>
+
+  <div class="prose">
+    <h2>Getting it working end to end</h2>
+    <p>
+      My analytics passed its tests pretty early, but for a while it didn't show anything in the actual app. Every score came out as 1. The reason was that analytics reads its check-ins from the attendance part of the back end, which a teammate was building, and until that was done there was nothing to count. Once everyone's code was combined, the server also stopped compiling because of a few mismatches between parts, like one file building a check-in differently from how another expected it.
+    </p>
+    <p>
+      So after our first release I spent a lot of time on integration. I fixed the compile errors, added the API routes that connect the analytics and check-ins to the website, and hooked up the graph, the filter dropdown and the suggestions on the front end. With only a handful of real check-ins the graph was flat, so I also wrote a seeder that loads two weeks of sample check-ins shaped like Rec North's real traffic from Google's Popular Times. Every sample row is labelled so it can be removed cleanly. That got the whole thing working in time for our live demo in class.
+    </p>
+    <p>
+      Near the end I also added email verification at sign-up using Cognito, so new accounts have to enter a code sent to their email before they can log in. That stops people from signing up with fake emails and spamming check-ins, which would mess up the numbers for everyone else.
+    </p>
+    <p>
+      Testing was a big part of this project. I wrote the team's acceptance testing plan, which maps every requirement to the test that proves it works, and named my JUnit tests after the requirement IDs they cover. The analytics code also takes the current time as an input instead of reading the clock itself, so tests can pretend it's any time of day. By the end the server had over 300 passing tests.
+    </p>
+    <p>
+      The biggest thing I took away is how much of a team project is about how the pieces connect. My part could be finished and tested and still not do anything until the part it depended on was ready, so agreeing early on things like what a check-in looks like made a huge difference.
+    </p>
+  </div>
+
+  <ul class="tags"><li>Java</li><li>TypeScript</li><li>AWS Lambda</li><li>DynamoDB</li><li>Cognito</li><li>JUnit</li><li>Team project</li></ul>
+</article>
+</main>
+
+<footer class="article-foot">
+  <div class="wrap">
+    <a class="back" href="../index.html#projects">Back to projects</a>
+  </div>
+</footer>
+
+</body>
+</html>
