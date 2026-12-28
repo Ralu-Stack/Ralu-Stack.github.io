@@ -3,372 +3,309 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Ralu Chineme is a second-year Computer Engineering student at UBC. Projects in embedded C, FPGA, Linux and web development.">
-<meta name="theme-color" content="#1c1d1e">
-<title>Ralu Chineme - Computer Engineering Student, UBC</title>
+<meta name="description" content="Ralu Chineme is a Computer Engineering student at UBC who builds and tests digital hardware and software.">
+<meta name="theme-color" content="#000000">
+<title>Ralu Chineme, Computer Engineering at UBC</title>
 <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
-<div class="page" id="top">
-
-  <!-- ============ SIDEBAR ============ -->
-  <header class="side">
-    <h1>Ralu Chineme</h1>
-    <p class="side-role">Computer Engineering at UBC</p>
-    <p class="side-lead">I like building systems end to end, from embedded C on microcontrollers to a self-hosted Linux server.</p>
-    <p class="side-status">Looking for a co-op role for summer 2027</p>
-
-    <nav class="side-nav" aria-label="Sections">
-      <ul>
-        <li><a href="#about">About</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#competitions">Competitions</a></li>
-        <li><a href="#education">Education</a></li>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="nav-name" href="index.html" aria-label="Ralu Chineme, home">Ralu Chineme</a>
+    <nav aria-label="Sections">
+      <ul class="nav-links">
+        <li><a href="index.html#projects">Projects</a></li>
+        <li><a href="index.html#experience">Experience</a></li>
+        <li class="wide-only"><a href="index.html#skills">Skills</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
       </ul>
     </nav>
+  </div>
+</header>
+<main id="main">
 
-    <div class="side-links">
-      <a class="btn btn-primary" href="resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
-      <a class="btn btn-icon" href="mailto:raluchineme@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z"></path><path d="M3 7l9 6l9 -6"></path></svg></a>
-      <a class="btn btn-icon" href="https://www.linkedin.com/in/ralu5090" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 11v5"></path><path d="M8 8v.01"></path><path d="M12 16v-5"></path><path d="M16 16v-3a2 2 0 1 0 -4 0"></path><path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4z"></path></svg></a>
-      <a class="btn btn-icon" href="https://github.com/Ralu-Stack" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5"></path></svg></a>
-    </div>
-  </header>
-
-  <!-- ============ CONTENT ============ -->
-  <main class="content">
-
-    <section id="about" class="section">
-      <h2>About</h2>
-      <div class="prose">
-      <p>
-        I'm a second-year Computer Engineering student at the University of British Columbia. This term I worked with RISC-V assembly and SystemVerilog on a DE10-Lite FPGA board, building up to an 8-bit CPU, and built the analytics back end of a gym-busyness web app with a team of classmates.
-      </p>
-      <p>
-        Outside of class I run a Raspberry Pi home server with six containerized services that my family uses every day. I've also competed in programming contests like MIT Battlecode, where my team placed second in the high school division in 2022, and Battlesnake.
-      </p>
-      <p>
-        I like understanding the smaller components of whatever I'm working on, whether that's a PC, a home server, or a website.
-      </p>
-    </div>
-
-      <dl class="skills">
-      <dt>Languages</dt>
-      <dd>
-        <ul class="tags">
-          <li>C</li><li>C++</li><li>Java</li><li>Python</li><li>TypeScript</li><li>HTML/CSS</li><li>SystemVerilog</li><li>RISC-V assembly</li><li>MATLAB</li>
-        </ul>
-      </dd>
-      <dt>Hardware</dt>
-      <dd>
-        <ul class="tags">
-          <li>Arduino</li><li>Raspberry Pi</li><li>DE10-Lite FPGA</li><li>Oscilloscope</li><li>Multimeter</li><li>Function generator</li><li>DC power supply</li><li>Breadboarding</li>
-        </ul>
-      </dd>
-      <dt>Tools</dt>
-      <dd>
-        <ul class="tags">
-          <li>Linux</li><li>Docker</li><li>Git/GitHub</li><li>SSH</li><li>PowerShell</li><li>AWS (Lambda, DynamoDB, Cognito)</li><li>JUnit</li><li>Gradle</li><li>Portainer</li><li>Tailscale</li><li>IntelliJ</li><li>VS Code</li>
-        </ul>
-      </dd>
-    </dl>
-    </section>
-
-    <section id="projects" class="section">
-      <h2>Projects</h2>
-      <p class="section-note">A selection of things I've built, plus what I'm working on now.</p>
-
-      <article class="project">
-        <div class="project-head">
-          <h3><a href="articles/proj-1.html">Raspberry Pi 5 Homelab</a></h3>
+  <section class="hero">
+    <canvas class="field" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <h1>Ralu Chineme</h1>
+      <div class="hero-row">
+        <p class="hero-lead">I build digital hardware and software, and test both for flaws.</p>
+        <div class="hero-side">
+          <p>Second-year Computer Engineering at UBC. Looking for a hardware, verification or software co-op, May to August 2027.</p>
+          <div class="hero-links">
+            <a class="btn btn-solid" href="resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+            <a class="btn" href="https://github.com/Ralu-Stack" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="btn" href="https://www.linkedin.com/in/ralu5090" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
         </div>
-        <p>An always-on home server running six containerized services (Nextcloud, Pi-hole, Jellyfin, Uptime Kuma, Portainer, and a Homepage dashboard) on a 2 TB NVMe SSD. Tailscale gives my family secure remote access without opening any ports to the internet.</p>
-        <ul class="tags"><li>Linux</li><li>Docker</li><li>Networking</li><li>DNS</li></ul>
-        <a class="more" href="articles/proj-1.html">Read the write-up</a>
-    <div class="shots shots-3">
-      <img src="images/raspberry1.jpg" alt="Raspberry Pi homelab parts and components" loading="lazy">
-      <img src="images/raspberry2.jpg" alt="Assembled Raspberry Pi homelab with blue lighting" loading="lazy">
-      <img src="images/homepage-dashboard.png" alt="Homepage dashboard tying together the homelab's services" loading="lazy">
+      </div>
     </div>
-      </article>
+  </section>
 
-      <article class="project">
-        <div class="project-head">
-          <h3><a href="articles/proj-5.html">Spottr</a></h3>
-        </div>
-        <p>A web app that shows how busy the UBC Rec North gym is before you walk over, built by a team of five for CPEN 221 and demoed live in class. I built the Java analytics back end: a 1–10 busyness score for the whole gym, each muscle group and each machine, using capacities based on Rec North's equipment counts, plus a graph of the last two hours and a prediction for the next two, the best times to train, and less busy alternatives when a machine is packed.</p>
-        <p>I also connected the analytics and check-in routes to the web client so the app worked end to end, added email verification at sign-up to stop fake accounts, and wrote the acceptance testing plan that maps every requirement to a test. The server runs on AWS Lambda with DynamoDB and Cognito, and its JUnit suite grew to over 300 passing tests.</p>
-        <ul class="tags"><li>Java</li><li>TypeScript</li><li>AWS Lambda</li><li>DynamoDB</li><li>JUnit</li><li>Team project</li></ul>
-        <a class="more" href="articles/proj-5.html">Read the write-up</a>
-    <div class="shots shots-1">
-      <img src="images/spottr-thumb.jpg" alt="Spottr showing the current Rec North busyness as 4 out of 10" loading="lazy">
-    </div>
-      </article>
+  <section class="section wrap" id="projects">
+    <header class="section-head">
+      <h2>Hardware</h2>
+      <p>Digital logic in SystemVerilog, plus one robot claw.</p>
+    </header>
 
-      <article class="project">
-        <div class="project-head">
+    <article class="project">
+      <div class="project-top">
+        <div>
           <h3>FPGA Logic Analyzer</h3>
-          <span class="status">Planned</span>
+          <p class="tech">SystemVerilog, Python, Icarus Verilog</p>
         </div>
-        <p>My next build: a logic analyzer on my own DE10-Lite FPGA board that captures digital signals, with a Raspberry Pi as the host that pulls the samples off and displays them. I'll post the design and results here as it comes together.</p>
-        <ul class="tags"><li>FPGA</li><li>Digital logic</li><li>Raspberry Pi</li></ul>
-    <div class="shots shots-1">
-      <svg class="figure" viewBox="0 0 420 236" role="img" aria-label="Illustration of four digital signal traces on a timing diagram">
-        <g stroke="#3b3a36" stroke-width="1" stroke-dasharray="3 5">
-          <line x1="80" y1="16" x2="80" y2="220"/><line x1="160" y1="16" x2="160" y2="220"/>
-          <line x1="240" y1="16" x2="240" y2="220"/><line x1="320" y1="16" x2="320" y2="220"/>
-        </g>
-        <g fill="none" stroke-width="2.5" stroke-linejoin="round">
-          <path stroke="#8fb4ff" d="M10 60H40V28H80V60H120V28H160V60H200V28H240V60H280V28H320V60H360V28H400V60H410"/>
-          <path stroke="#d8d5cc" d="M10 112H80V80H200V112H240V80H360V112H410"/>
-          <path stroke="#d8d5cc" d="M10 132H120V164H160V132H280V164H320V132H410"/>
-          <path stroke="#a58cf0" d="M10 216H160V184H320V216H410"/>
-        </g>
-      </svg>
-    </div>
-      </article>
+        <div>
+          <p>Digital signals change too fast to see, so I built a tool that records them. It watches 8 inputs, waits for a trigger, saves 4096 samples and sends them to a PC over UART, where a Python script plots them. It works in simulation, and next I'm running it on my DE10-Lite board.</p>
+          <p class="links"><a href="articles/proj-6.html">How I built and tested it</a><a href="https://github.com/Ralu-Stack/logic-analyzer" target="_blank" rel="noopener noreferrer">Code on GitHub</a></p>
+        </div>
+      </div>
 
-      <article class="project">
-        <div class="project-head">
-          <h3>ImageTransformer</h3>
+  <div class="scope" role="group" aria-label="Logic analyzer demo">
+      <div class="scope-bar">
+        <form>
+          <label for="send">Send some text</label>
+          <input id="send" type="text" maxlength="5" value="RALU" autocomplete="off" spellcheck="false">
+          <button class="btn btn-solid" type="submit">Capture it</button>
+        </form>
+        <p class="scope-read"></p>
+      </div>
+      <div class="scope-grid">
+        <ul class="scope-names"></ul>
+        <div>
+          <div class="scope-screen" tabindex="0" role="slider" aria-label="Sample cursor" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0">
+            <svg preserveAspectRatio="none" aria-hidden="true"></svg>
+            <div class="scope-cursor"></div>
+          </div>
+          <div class="scope-out"></div>
         </div>
-        <p>A Java image-processing project for CPEN 221. It mirrors, inverts and posterizes images by unpacking each pixel's red, green and blue channels with bit shifts and masks. It also removes noise with a 3×3 median filter, paints images in blocks, and ranks how alike two images are using cosine similarity. A green screen feature uses flood fill to find the largest region of the screen colour and tiles a background image over it. Tested with JUnit on small hand-built images, at over 90% branch coverage.</p>
-        <ul class="tags"><li>Java</li><li>JUnit</li><li>Image processing</li><li>Flood fill</li><li>Bit manipulation</li></ul>
-        <div class="shots shots-1">
-          <svg class="figure" viewBox="0 0 420 236" role="img" aria-label="Illustration of a pixel grid and its mirror image">
-            <rect x="34" y="38" width="36" height="36" rx="4" fill="#d8d5cc"/><rect x="74" y="38" width="36" height="36" rx="4" fill="#2b2a27" stroke="#3b3a36"/><rect x="114" y="38" width="36" height="36" rx="4" fill="#2b2a27" stroke="#3b3a36"/><rect x="154" y="38" width="36" height="36" rx="4" fill="#2b2a27" stroke="#3b3a36"/><rect x="34" y="78" width="36" height="36" rx="4" fill="#d8d5cc"/><rect x="74" y="78" width="36" height="36" rx="4" fill="#d8d5cc"/><rect x="114" y="78" width="36" height="36" rx="4" fill="#2b2a27" stroke="#3b3a36"/><rect x="154" y="78" width="36" height="36" rx="4" fill="#2b2a27" stroke="#3b3a36"/><rect x="34" y="118" width="36" height="36" rx="4" fill="#d8d5cc"/><rect x="74" y="118" width="36" height="36" rx="4" fill="#2b2a27" stroke="#3b3a36"/><rect x="114" y="118" width="36" height="36" rx="4" fill="#2b2a27" stroke="#3b3a36"/><rect x="154" y="118" width="36" height="36" rx="4" fill="#2b2a27" stroke="#3b3a36"/><rect x="34" y="158" width="36" height="36" rx="4" fill="#d8d5cc"/><rect x="74" y="158" width="36" height="36" rx="4" fill="#d8d5cc"/><rect x="114" y="158" width="36" height="36" rx="4" fill="#d8d5cc"/><rect x="154" y="158" width="36" height="36" rx="4" fill="#2b2a27" stroke="#3b3a36"/>
-            <line x1="210" y1="26" x2="210" y2="210" stroke="#3b3a36" stroke-width="2" stroke-dasharray="4 6"/>
-            <rect x="230" y="38" width="36" height="36" rx="4" fill="#2b2a27" stroke="#3b3a36"/><rect x="270" y="38" width="36" height="36" rx="4" fill="#2b2a27" stroke="#3b3a36"/><rect x="310" y="38" width="36" height="36" rx="4" fill="#2b2a27" stroke="#3b3a36"/><rect x="350" y="38" width="36" height="36" rx="4" fill="#8fb4ff"/><rect x="230" y="78" width="36" height="36" rx="4" fill="#2b2a27" stroke="#3b3a36"/><rect x="270" y="78" width="36" height="36" rx="4" fill="#2b2a27" stroke="#3b3a36"/><rect x="310" y="78" width="36" height="36" rx="4" fill="#8fb4ff"/><rect x="350" y="78" width="36" height="36" rx="4" fill="#8fb4ff"/><rect x="230" y="118" width="36" height="36" rx="4" fill="#2b2a27" stroke="#3b3a36"/><rect x="270" y="118" width="36" height="36" rx="4" fill="#2b2a27" stroke="#3b3a36"/><rect x="310" y="118" width="36" height="36" rx="4" fill="#2b2a27" stroke="#3b3a36"/><rect x="350" y="118" width="36" height="36" rx="4" fill="#8fb4ff"/><rect x="230" y="158" width="36" height="36" rx="4" fill="#2b2a27" stroke="#3b3a36"/><rect x="270" y="158" width="36" height="36" rx="4" fill="#8fb4ff"/><rect x="310" y="158" width="36" height="36" rx="4" fill="#8fb4ff"/><rect x="350" y="158" width="36" height="36" rx="4" fill="#8fb4ff"/>
-          </svg>
-        </div>
-      </article>
+      </div>
+      <p class="scope-note">Try it: this is what the analyzer records when it watches my UART, the circuit that sends text over a single wire. Move across the traces to read each bit. It's a browser copy that I checked against a simulation of the real SystemVerilog.</p>
+  </div>
 
-      <article class="project">
-        <div class="project-head">
-          <h3><a href="articles/proj-2.html">Calorie Tracker App</a></h3>
+      <div class="proof">
+        <table class="results">
+          <caption>What I Tested</caption>
+          <tr><th scope="row">Whole system</th><td>4096 samples, 0 errors</td></tr>
+          <tr><th scope="row">Memory readout</th><td>4096 bytes, 0 errors</td></tr>
+          <tr><th scope="row">UART sender</th><td>Byte rebuilt from the wire</td></tr>
+          <tr><th scope="row">Controller</th><td>Found a real bug, now fixed</td></tr>
+        </table>
+        <div class="bug">
+          <h4>The Bug My Testbench Caught</h4>
+          <p>The trigger fired at 20, but the first saved sample was 21. Saving only turned on after the state changed, so I made it save on the trigger too.</p>
+          <div class="cells" role="img" aria-label="Before the fix, memory started at 21. After the fix, it starts at 20, the trigger sample.">
+            <span class="head"></span><span class="head">Box 0</span><span class="head">Box 1</span><span class="head">Box 2</span><span class="head">Box 3</span>
+            <span class="row-name">Before</span><span class="cell">21</span><span class="cell">22</span><span class="cell">23</span><span class="cell">24</span>
+            <span class="row-name">After</span><span class="cell hit">20</span><span class="cell">21</span><span class="cell">22</span><span class="cell">23</span>
+          </div>
         </div>
-        <p>NutriCalc turns your body stats and goals into a daily calorie target and keeps a history of past calculations. I built the first draft with AI-assisted tools in Replit, then reviewed and fixed the TypeScript and refined the CSS by hand.</p>
-        <ul class="tags"><li>TypeScript</li><li>CSS</li><li>Replit</li></ul>
-        <a class="more" href="articles/proj-2.html">Read the write-up</a>
-    <div class="shots shots-2">
-      <img class="contain" src="images/nutricalc-finished.png" alt="Calorie Tracker app finished interface" loading="lazy">
-      <img class="contain" src="images/nutricalc-build.png" alt="Calorie Tracker app being built in Replit" loading="lazy">
-    </div>
-      </article>
+      </div>
+    </article>
 
-      <article class="project">
-        <div class="project-head">
-          <h3><a href="articles/proj-3.html">Conway's Game of Life</a></h3>
+    <article class="project split">
+      <div>
+        <h3>8-Bit CPU</h3>
+        <p class="tech">SystemVerilog, Quartus Prime, DE10-Lite</p>
+        <p>A CPU with a 4-register file, 128 bytes of memory and an ALU that adds, subtracts, multiplies and ANDs.</p>
+        <p>I tracked down wrong multiplexer sources and bit-width bugs, then got it running on the board. To prove it, I ran a program that computes 5! and read the answer off the displays.</p>
+      </div>
+      <div class="demo cpu" role="group" aria-label="5 factorial on the CPU's display">
+        <div class="cpu-row">
+          <svg class="digits" viewBox="0 0 150 124" aria-hidden="true"></svg>
+          <div>
+            <p class="cpu-sum" aria-live="polite"></p>
+            <p class="demo-note">The board shows numbers in hex, so 120 reads as 78.</p>
+          </div>
         </div>
-        <p>A from-scratch C implementation for APSC 160. It copies the board each generation, counts neighbours correctly for edge and corner cells with bounds checking, and applies the live/dead rules to simulate any starting pattern.</p>
-        <ul class="tags"><li>C</li><li>Algorithms</li></ul>
-        <a class="more" href="articles/proj-3.html">Read the write-up</a>
-    <div class="shots shots-1">
-      <svg class="figure" viewBox="0 0 420 236" role="img" aria-label="Illustration of a Game of Life grid with a glider pattern">
-        <g fill="#2b2a27" stroke="#3b3a36" stroke-width="1">
-          <!-- grid drawn by rows -->
-          <g id="row"><rect x="70" y="18" width="36" height="36" rx="4"/><rect x="110" y="18" width="36" height="36" rx="4"/><rect x="150" y="18" width="36" height="36" rx="4"/><rect x="190" y="18" width="36" height="36" rx="4"/><rect x="230" y="18" width="36" height="36" rx="4"/><rect x="270" y="18" width="36" height="36" rx="4"/><rect x="310" y="18" width="36" height="36" rx="4"/></g>
-          <use href="#row" y="40"/><use href="#row" y="80"/><use href="#row" y="120"/><use href="#row" y="160"/>
-        </g>
-        <g fill="#8fb4ff">
-          <rect x="190" y="18" width="36" height="36" rx="4"/>
-          <rect x="230" y="58" width="36" height="36" rx="4"/>
-          <rect x="150" y="98" width="36" height="36" rx="4"/><rect x="190" y="98" width="36" height="36" rx="4"/><rect x="230" y="98" width="36" height="36" rx="4"/>
-        </g>
-      </svg>
-    </div>
-      </article>
-
-      <article class="project">
-        <div class="project-head">
-          <h3><a href="articles/proj-4.html">Servo Claw</a></h3>
+        <div class="demo-foot">
+          <button class="btn btn-solid" type="button">Next step</button>
+          <ol class="steps" aria-hidden="true"></ol>
         </div>
-        <p>A sheet-metal claw built with a group of students that grabs objects on its own. An ultrasonic sensor measures distance, and once something is close enough the Arduino drives a servo to close the gripper. I helped write the rotation-control code and build the claw.</p>
-        <ul class="tags"><li>Arduino</li><li>C++</li><li>Sensors</li><li>Team project</li></ul>
-        <a class="more" href="articles/proj-4.html">Read the write-up</a>
-    <div class="shots shots-2">
-      <img class="contain" src="images/claw-sketch.jpg" alt="Hand-drawn design sketch of the claw's elastic-band gripper arms" loading="lazy">
-      <img src="images/claw-electronics.jpg" alt="Arduino and servo wiring inside the claw's housing" loading="lazy">
-    </div>
-      </article>
-    </section>
+      </div>
+    </article>
 
-    <section id="experience" class="section">
+    <article class="project split">
+      <div>
+        <h3>UART Verification</h3>
+        <p class="tech">SystemVerilog, up next</p>
+        <p>My next project is a full UART, transmitter and receiver, that I'll prove works even when the input is bad.</p>
+        <p>The testbench will send thousands of random bytes and check them itself, with assertions that flag a broken rule right away. Then I'll flip bits, remove stop bits and shift the speed to measure where it fails.</p>
+      </div>
+      <div class="demo drift" role="group" aria-label="UART speed mismatch demo">
+        <p class="drift-say" aria-live="polite"></p>
+        <svg viewBox="0 0 560 128" aria-hidden="true"></svg>
+        <label for="skew"><span>Receiver speed mismatch</span> <output for="skew"></output></label>
+        <input id="skew" type="range" min="-10" max="10" step="0.5" value="0">
+        <p class="demo-note">Each dot is where the receiver reads the wire. This is the ideal math. The real limit is what I'll measure.</p>
+      </div>
+    </article>
+
+    <article class="project project-top">
+      <div>
+        <h3>Servo Claw</h3>
+        <p class="tech">Arduino, ultrasonic sensor, servo</p>
+      </div>
+      <div>
+        <p>A sheet-metal claw that grabs an object by itself. An ultrasonic sensor measures the distance, and once something is close enough, the Arduino turns a servo to close the claw. I built it with a team, and helped write the servo code and put the frame together.</p>
+        <p class="links"><a href="articles/proj-4.html">Photos and how it works</a></p>
+      </div>
+    </article>
+  </section>
+
+  <section class="section wrap" id="software">
+    <header class="section-head">
+      <h2>Software</h2>
+      <p>Back ends, test suites and a server my family uses every day.</p>
+    </header>
+
+    <article class="project split">
+      <div>
+        <h3>Spottr</h3>
+        <p class="tech">Java, TypeScript, JUnit 5</p>
+        <p>A web app that shows how busy UBC's Rec North gym is before you walk over. On a team of five, I built the analytics back end: the 1 to 10 score, the two-hour prediction and the best times to train.</p>
+        <p>I also grew the JUnit suite past 300 passing tests and wrote the plan that maps every requirement to a test.</p>
+        <p class="links"><a href="articles/proj-5.html">How the analytics work</a></p>
+      </div>
+      <div class="demo gym" role="group" aria-label="Spottr busyness demo">
+        <div class="gym-top">
+          <p class="gym-score"><b>4</b>/ 10</p>
+          <div class="gym-bar" aria-hidden="true"></div>
+        </div>
+        <label for="people"><span>People in the gym</span> <output for="people">60</output></label>
+        <input id="people" type="range" min="1" max="150" value="60">
+        <svg class="gym-graph" viewBox="0 0 540 190" aria-hidden="true"></svg>
+        <p class="demo-note">My scoring formula with sample data. Bars are recorded. The line is the prediction, which takes whichever is bigger: the people who'll still be there, or how busy that time usually is. This demo assumes a quarter of the crowd leaves every half hour.</p>
+      </div>
+    </article>
+
+    <article class="project split">
+      <div>
+        <h3>Raspberry Pi Homelab</h3>
+        <p class="tech">Linux, Docker, Tailscale</p>
+        <p>A home server my family uses every day. All six services run in Docker on one Raspberry Pi 5, with the data on a separate 2 TB SSD.</p>
+        <p>I manage it over SSH and fix whatever breaks, from container networking to HTTPS. Tailscale lets us reach it from anywhere without opening it to the internet.</p>
+        <p class="links"><a href="articles/proj-1.html">How it's set up</a></p>
+      </div>
+      <div class="demo lab">
+        <img src="images/homelab.jpg" alt="The Raspberry Pi 5 in a clear case with blue fans" loading="lazy">
+        <dl>
+          <div><dt>Nextcloud</dt><dd>Private cloud storage for my family</dd></div>
+          <div><dt>Pi-hole</dt><dd>Blocks ads for the whole network</dd></div>
+          <div><dt>Jellyfin</dt><dd>Media server for movies and music</dd></div>
+          <div><dt>Uptime Kuma</dt><dd>Alerts me when something goes down</dd></div>
+          <div><dt>Portainer</dt><dd>Manages the containers</dd></div>
+          <div><dt>Homepage</dt><dd>One dashboard for everything</dd></div>
+        </dl>
+      </div>
+    </article>
+
+  </section>
+
+  <section class="section wrap" id="experience">
+    <header class="section-head">
       <h2>Experience</h2>
+    </header>
 
-      <article class="entry">
-        <div class="entry-top">
-          <h3 class="with-logo"><img src="images/logo-agrobot.png" alt="" width="34" height="34">UBC AgroBot</h3>
-          <span class="entry-date">Sept 2026 – Present</span>
-        </div>
-        <p class="entry-role"><span>System Architecture Subteam Member</span><span>Vancouver, BC</span></p>
-        <p class="entry-body">
-          Member of the System Architecture subteam on UBC's agricultural robotics design team. Getting set up to work on the robot's camera pipeline, a GStreamer plugin that runs on the team's NVIDIA Jetson, with an Arducam and a depth camera to test with.
-        </p>
-      </article>
-
-      <article class="entry">
-      <div class="entry-top">
-        <h3 class="with-logo"><img src="images/logo-mfc.png" alt="" width="34" height="34"><a href="articles/exp-1.html">MFC Games</a></h3>
-        <span class="entry-date">May 2024 – Aug 2024</span>
+    <article class="job">
+      <img src="images/logo-agrobot.png" alt="" width="56" height="56">
+      <div class="job-head">
+        <h3>UBC Agrobot</h3>
+        <p>System Architecture Subteam Member</p>
       </div>
-      <p class="entry-role"><span>Website Administrator</span><span>Calgary, AB</span></p>
-      <p class="entry-body">
-        Maintained the organization's website with blog posts, event information, and photo galleries, keeping content accurate through the event season. Worked with organizers on navigation and visual design improvements.
-      </p>
+      <p class="job-when"><span>Sep 2026 to present</span> <span>Vancouver, BC</span></p>
+      <div class="job-body">
+        <p>Working on the camera side of an agricultural robot. I built a Python and OpenCV script that shows a live colour feed from an ArduCam, records video and runs edge detection, ahead of the team's GStreamer work on the Jetson.</p>
+        <p class="links"><a href="https://github.com/Ralu-Stack/arducam-capture" target="_blank" rel="noopener noreferrer">Camera script on GitHub</a></p>
+      </div>
+    </article>
+    <article class="job">
+      <img src="images/logo-mfc.png" alt="" width="56" height="56">
+      <div class="job-head">
+        <h3>MFC Games</h3>
+        <p>Website Administrator</p>
+      </div>
+      <p class="job-when"><span>May to Aug 2024</span> <span>Calgary, AB</span></p>
+      <div class="job-body">
+        <p>Moved 35+ blog posts and photos to a new WordPress site and worked with organizers to improve the navigation.</p>
+        <p class="links"><a href="articles/exp-1.html">More about this role</a></p>
+      </div>
+    </article>
+    <article class="job">
+      <img src="images/logo-pedalheads.png" alt="" width="56" height="56">
+      <div class="job-head">
+        <h3>Pedalheads Bike Camps</h3>
+        <p>Camp Instructor</p>
+      </div>
+      <p class="job-when"><span>Summers 2022, 2023, 2026</span> <span>Calgary, AB</span></p>
+      <div class="job-body">
+        <p>Taught cycling skills and road safety to groups of kids over three summers, adjusting lessons for different levels.</p>
+        <p class="links"><a href="articles/exp-3.html">More about this role</a></p>
+      </div>
+    </article>
+    <article class="job">
+      <img src="images/logo-masters.png" alt="" width="56" height="56">
+      <div class="job-head">
+        <h3>Master's Eagles Basketball</h3>
+        <p>Grade 7 Co-coach</p>
+      </div>
+      <p class="job-when"><span>Dec 2023 to Aug 2025</span> <span>Calgary, AB</span></p>
+      <div class="job-body">
+        <p>Ran weekly practices and games, and helped take the team to a CISAA league championship.</p>
+        <p class="links"><a href="articles/exp-4.html">More about this role</a></p>
+      </div>
     </article>
 
-      <article class="entry">
-      <div class="entry-top">
-        <h3 class="with-logo"><img src="images/logo-pedalheads.png" alt="" width="34" height="34"><a href="articles/exp-3.html">Pedalheads Bike Camps</a></h3>
-        <span class="entry-date">Summers 2022, 2023, 2026</span>
-      </div>
-      <p class="entry-role"><span>Camp Instructor</span><span>Calgary, AB</span></p>
-      <p class="entry-body">
-        Taught cycling skills and safety drills to groups of children across three summers, adapting lessons to different skill levels and keeping parents and fellow instructors in the loop.
-      </p>
-    </article>
+  </section>
 
-      <article class="entry">
-      <div class="entry-top">
-        <h3 class="with-logo"><img src="images/logo-masters.png" alt="" width="34" height="34"><a href="articles/exp-4.html">Master's Eagles JH Basketball</a></h3>
-        <span class="entry-date">Dec 2023 – Aug 2025</span>
-      </div>
-      <p class="entry-role"><span>Coach</span><span>Calgary, AB</span></p>
-      <p class="entry-body">
-        Co-coached the Grade 7 boys' team to a CISAA league championship, running weekly practices and games and communicating with players and parents.
-      </p>
-    </article>
-
-      <article class="entry">
-        <div class="entry-top">
-          <h3>Math Tutor</h3>
-          <span class="entry-date">Jan 2022 – June 2024</span>
-        </div>
-        <p class="entry-role"><span>Self-employed</span><span>Calgary, AB</span></p>
-        <p class="entry-body">
-          Tutored two students in high school mathematics over two and a half years.
-        </p>
-      </article>
-    </section>
-
-    <section id="competitions" class="section">
-      <h2>Competitions</h2>
-
-      <article class="entry">
-        <div class="entry-top">
-          <h3>MIT Battlecode</h3>
-          <span class="entry-date">2022</span>
-        </div>
-        <p class="entry-role">Second place, high school division</p>
-        <p class="entry-body">
-          A programming competition where teams write code for robots that play a strategy game against other teams' code.
-        </p>
-      </article>
-
-      <article class="entry">
-        <div class="entry-top">
-          <h3>Battlesnake</h3>
-          <span class="entry-date">2023 – 2024</span>
-        </div>
-        <p class="entry-role">Programming competition, written in Java</p>
-      </article>
-
-      <article class="entry">
-        <div class="entry-top">
-          <h3>JunioTech</h3>
-          <span class="entry-date">2016 – 2024</span>
-        </div>
-        <p class="entry-role">Programming and robotics program</p>
-        <p class="entry-body">
-          Worked with Java, Python and a NAO robot, and competed in the JunioTech Hackathon.
-        </p>
-      </article>
-    </section>
-
-    <section id="education" class="section">
+  <section class="section wrap" id="education">
+    <header class="section-head">
       <h2>Education</h2>
-
-      <article class="entry">
-      <div class="entry-top">
+    </header>
+    <article class="project project-top">
+      <div>
         <h3>University of British Columbia</h3>
-        <span class="entry-date">2025 – Expected May 2029</span>
+        <p class="tech">BASc in Computer Engineering, graduating May 2030</p>
       </div>
-      <p class="entry-role">Bachelor of Applied Science, Computer Engineering</p>
-
-      <p class="label">Achievements</p>
-      <ul class="plain-list">
+      <ul class="facts">
+        <li>Computer Architecture (CPEN 211) and Software Construction (CPEN 221)</li>
         <li>94% in Introduction to Computation in Engineering Design (APSC 160)</li>
-        <li>Certified in Introduction to Microprocessors, Arm Education</li>
-      </ul>
-
-      <p class="label">Current courses</p>
-      <ul class="plain-list">
-        <li>Computer Systems (CPEN 211): RISC-V assembly and digital design on a DE10-Lite FPGA</li>
-        <li>Software Construction (CPEN 221): Java</li>
-        <li>Technical Communication (CPEN 281)</li>
-          <li>Multivariable Calculus (MATH 253)</li>
-      </ul>
-
-      <p class="label">Completed courses</p>
-      <ul class="plain-list">
-        <li>Introduction to Computation in Engineering Design (APSC 160): programming in C</li>
-        <li>Electromagnetism (PHYS 158)</li>
-        <li>Linear Algebra (MATH 152)</li>
+        <li>Four Arm Education courses, including Introduction to Microprocessors</li>
+        <li>2nd place, MIT Battlecode high school division, 2022</li>
       </ul>
     </article>
+  </section>
 
-      <article class="entry">
-      <div class="entry-top">
-        <h3>Master's Academy and College</h3>
-        <span class="entry-date">2013 – 2025</span>
+  <section class="section wrap" id="skills">
+    <header class="section-head">
+      <h2>Skills</h2>
+    </header>
+    <dl class="skills">
+      <div><dt>Hardware</dt><dd>SystemVerilog, state machines, UART, RISC-V assembly, Quartus Prime, DE10-Lite FPGA, Arduino</dd></div>
+      <div><dt>Testing</dt><dd>Self-checking testbenches, Icarus Verilog, GTKWave, JUnit, test plans</dd></div>
+      <div><dt>Software</dt><dd>C, Java, Python, TypeScript, Linux, Docker, Git, SSH</dd></div>
+      <div><dt>Lab Equipment</dt><dd>Oscilloscope, multimeter, function generator, DC power supply</dd></div>
+    </dl>
+  </section>
+
+  <section class="contact" id="contact">
+    <canvas class="field" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <h2>Hiring for Summer 2027?</h2>
+      <p>I'm available May to August 2027 and open to relocating. Email is the fastest way to reach me.</p>
+      <div class="hero-links">
+        <a class="btn btn-solid" href="mailto:raluchineme@gmail.com">raluchineme@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/ralu5090" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a class="btn" href="https://github.com/Ralu-Stack" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
-      <p class="entry-role">High School Diploma</p>
-      <ul class="plain-list">
-        <li>Graduated with Honours and Distinction</li>
-        <li>Athlete of the Year, senior year</li>
-      </ul>
-    </article>
-    </section>
+    </div>
+  </section>
 
-    <footer class="footer">
-      <p>© <span id="year">2026</span> Ralu Chineme</p>
-    </footer>
+</main>
 
-  </main>
-</div>
-
-<script>
-  document.getElementById('year').textContent = new Date().getFullYear();
-
-  // Highlight the sidebar link for the section currently on screen.
-  var links = document.querySelectorAll('.side-nav a');
-  var sections = document.querySelectorAll('.section');
-  function markActive() {
-    var current = sections[0];
-    for (var i = 0; i < sections.length; i++) {
-      if (sections[i].getBoundingClientRect().top <= window.innerHeight * 0.35) {
-        current = sections[i];
-      }
-    }
-    if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) {
-      current = sections[sections.length - 1];
-    }
-    for (var j = 0; j < links.length; j++) {
-      links[j].classList.toggle('active', links[j].getAttribute('href') === '#' + current.id);
-    }
-  }
-  window.addEventListener('scroll', markActive, { passive: true });
-  window.addEventListener('resize', markActive);
-  markActive();
-</script>
-
+<script src="analyzer.js"></script>
+<script src="site.js"></script>
 </body>
 </html>

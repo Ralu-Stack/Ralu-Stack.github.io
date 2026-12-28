@@ -4,32 +4,29 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Spottr: a web app that shows how busy UBC's Rec North gym is, and the analytics back end behind it">
-<meta name="theme-color" content="#1c1d1e">
-<title>Spottr - Ralu Chineme</title>
+<meta name="theme-color" content="#000000">
+<title>Spottr, Ralu Chineme</title>
 <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
-
+<a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="wrap nav-inner">
-    <a class="nav-name" href="../index.html">Ralu Chineme</a>
+    <a class="nav-name" href="../index.html" aria-label="Ralu Chineme, home">Ralu Chineme</a>
     <nav aria-label="Sections">
       <ul class="nav-links">
-        <li><a href="../index.html#about">About</a></li>
         <li><a href="../index.html#projects">Projects</a></li>
         <li><a href="../index.html#experience">Experience</a></li>
-        <li><a href="../index.html#education">Education</a></li>
+        <li class="wide-only"><a href="../index.html#skills">Skills</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
       </ul>
     </nav>
   </div>
 </header>
 
-<main class="wrap">
+<main class="wrap" id="main">
 <article class="article">
   <a class="back" href="../index.html#projects">Back to projects</a>
   <h1>Spottr</h1>
@@ -50,7 +47,7 @@
   </figure>
 
   <div class="prose">
-    <h2>My part: the analytics</h2>
+    <h2>My Part: The Analytics</h2>
     <p>
       I owned the analytics side of the back end, which is everything that turns raw check-ins into numbers people can actually use. The back end is Java running on AWS Lambda, with the data stored in DynamoDB.
     </p>
@@ -79,15 +76,12 @@
   </figure>
 
   <div class="prose">
-    <h2>Getting it working end to end</h2>
+    <h2>Getting It Working End to End</h2>
     <p>
       My analytics passed its tests pretty early, but for a while it didn't show anything in the actual app. Every score came out as 1. The reason was that analytics reads its check-ins from the attendance part of the back end, which a teammate was building, and until that was done there was nothing to count. Once everyone's code was combined, the server also stopped compiling because of a few mismatches between parts, like one file building a check-in differently from how another expected it.
     </p>
     <p>
       So after our first release I spent a lot of time on integration. I fixed the compile errors, added the API routes that connect the analytics and check-ins to the website, and hooked up the graph, the filter dropdown and the suggestions on the front end. With only a handful of real check-ins the graph was flat, so I also wrote a seeder that loads two weeks of sample check-ins shaped like Rec North's real traffic from Google's Popular Times. Every sample row is labelled so it can be removed cleanly. That got the whole thing working in time for our live demo in class.
-    </p>
-    <p>
-      Near the end I also added email verification at sign-up using Cognito, so new accounts have to enter a code sent to their email before they can log in. That stops people from signing up with fake emails and spamming check-ins, which would mess up the numbers for everyone else.
     </p>
     <p>
       Testing was a big part of this project. I wrote the team's acceptance testing plan, which maps every requirement to the test that proves it works, and named my JUnit tests after the requirement IDs they cover. The analytics code also takes the current time as an input instead of reading the clock itself, so tests can pretend it's any time of day. By the end the server had over 300 passing tests.
@@ -97,15 +91,9 @@
     </p>
   </div>
 
-  <ul class="tags"><li>Java</li><li>TypeScript</li><li>AWS Lambda</li><li>DynamoDB</li><li>Cognito</li><li>JUnit</li><li>Team project</li></ul>
+  <ul class="tags"><li>Java</li><li>TypeScript</li><li>AWS Lambda</li><li>DynamoDB</li><li>JUnit</li><li>Team project</li></ul>
 </article>
 </main>
-
-<footer class="article-foot">
-  <div class="wrap">
-    <a class="back" href="../index.html#projects">Back to projects</a>
-  </div>
-</footer>
 
 </body>
 </html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="How I designed and tested an 8-channel logic analyzer in SystemVerilog">
+<meta name="theme-color" content="#000000">
+<title>FPGA Logic Analyzer, Ralu Chineme</title>
+<link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+<link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="nav-name" href="../index.html" aria-label="Ralu Chineme, home">Ralu Chineme</a>
+    <nav aria-label="Sections">
+      <ul class="nav-links">
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li class="wide-only"><a href="../index.html#skills">Skills</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+<article class="article">
+  <a class="back" href="../index.html#projects">Back to projects</a>
+  <h1>FPGA Logic Analyzer</h1>
+  <p class="article-sub"><span>An 8-channel signal recorder in SystemVerilog, from trigger to Python plot</span></p>
+
+  <div class="prose">
+    <p>Digital signals can change millions of times per second, which is way too fast to see with a multimeter. A logic analyzer records a bunch of them at once and lets you look at them afterwards. That's how you debug something like a sensor that won't talk to a board. I wanted to build one myself, so I did.</p>
+    <p>It works in simulation with Icarus Verilog. Next I'm running it on my DE10-Lite FPGA board. <a href="https://github.com/Ralu-Stack/logic-analyzer">The code is on GitHub.</a></p>
+  </div>
+
+  <figure class="shot">
+    <img src="../images/analyzer-capture.png" alt="Eight square waves, each half the speed of the one above, with a red line at the trigger">
+    <figcaption>A capture from the full-system test. Each row is one input and the red line is the trigger.</figcaption>
+  </figure>
+
+  <div class="prose">
+    <h2>How It Works</h2>
+    <p>A clock divider decides how often to take a sample. The trigger waits for input 0 to go from 0 to 1. When that happens, the capture controller saves 4096 samples into memory. Then a second state machine reads them back one at a time and hands each one to a UART, which sends it to the PC. A Python script splits each byte into its 8 signals and plots them.</p>
+    <p>With the board's 50 MHz clock it takes 1 million samples a second, so one capture covers about 4 ms. The trigger matters because of that. With only 4 ms of memory, it has to start at the moment you care about.</p>
+
+    <h2>How I Tested It</h2>
+    <p>Every module has its own testbench, and there's one more for the whole system. The later ones check themselves: they act like the PC, read each bit in its middle, rebuild the byte and compare it to what it should be.</p>
+    <table class="results">
+      <caption>Results in Simulation</caption>
+      <tr><th scope="row">Whole system</th><td>Counting pattern on all 8 inputs, every sample checked to be 1 more than the last. 4096 samples, 0 errors.</td></tr>
+      <tr><th scope="row">Memory readout</th><td>Known pattern in memory, every byte checked after the UART. 4096 bytes, 0 errors.</td></tr>
+      <tr><th scope="row">UART sender</th><td>Sent 10100101 and rebuilt the same byte from the wire.</td></tr>
+    </table>
+  </div>
+
+  <figure class="shot">
+    <img src="../images/analyzer-uart.png" alt="GTKWave window showing the UART sending one byte" loading="lazy">
+    <figcaption>The UART sending one byte, viewed in GTKWave</figcaption>
+  </figure>
+
+  <div class="prose">
+    <h2>The Bug I'm Glad I Tested For</h2>
+    <p>My controller test fired the trigger when the input was 20 and then checked the first box in memory. It had 21 in it. The sample at the trigger, the one you care about most, was gone.</p>
+    <p>The controller only saved while it was in the CAPTURING state, and it takes one clock tick to get there after the trigger. By then the first sample had passed. The fix was to also save on the trigger itself:</p>
+    <pre><code>we = ((cs == CAPTURING) &amp;&amp; tick) || (cs == ARMED &amp;&amp; fire);</code></pre>
+    <p>Now box 0 holds 20, and the full-system test checks for it too.</p>
+
+    <h2>Decisions I Made</h2>
+    <ul>
+      <li>Each part is its own module with its own test, so I could find bugs before connecting everything.</li>
+      <li>The UART reuses the sampling divider as its bit timer. It's held in reset while idle, so the first bit is never cut short.</li>
+      <li>The readout waits one clock tick after picking a memory address, because the memory gives the data back on the next clock edge.</li>
+    </ul>
+
+    <h2>What's Next</h2>
+    <ul>
+      <li>Run it on the DE10-Lite with a USB-to-UART adapter</li>
+      <li>Have the Python script read straight from the board</li>
+      <li>Let you pick which input triggers it</li>
+    </ul>
+  </div>
+
+  <div class="article-foot"><a class="back" href="../index.html#projects">Back to projects</a></div>
+</article>
+
+</main>
+
+</body>
+</html>
