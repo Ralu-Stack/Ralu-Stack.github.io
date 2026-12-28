@@ -3,6 +3,10 @@
 (function () {
   var STEP = 18, REACH = 110;
   [].forEach.call(document.querySelectorAll('.field'), function (canvas) {
+    // Fixed here too, so the canvas can never resize itself in a loop.
+    canvas.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%';
+    var box = canvas.parentNode;
+    box.style.position = 'relative';
     var c = canvas.getContext('2d'), w, h, cols, rows;
     function draw(mx, my) {
       c.clearRect(0, 0, w, h);
@@ -19,14 +23,14 @@
     }
     function size() {
       var d = Math.min(window.devicePixelRatio || 1, 2);
-      w = canvas.clientWidth; h = canvas.clientHeight;
+      if (w === box.clientWidth && h === box.clientHeight) return;
+      w = box.clientWidth; h = box.clientHeight;
       canvas.width = w * d; canvas.height = h * d;
       c.setTransform(d, 0, 0, d, 0, 0);
       cols = Math.ceil(w / STEP); rows = Math.ceil(h / STEP);
       draw();
     }
-    new ResizeObserver(size).observe(canvas);
-    var box = canvas.parentNode;
+    new ResizeObserver(size).observe(box);
     if (window.matchMedia('(hover: hover)').matches) {
       box.addEventListener('pointermove', function (e) { var r = canvas.getBoundingClientRect(); draw(e.clientX - r.left, e.clientY - r.top); });
       box.addEventListener('pointerleave', function () { draw(); });
