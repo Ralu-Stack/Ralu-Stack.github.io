@@ -115,13 +115,6 @@ main { overflow-x: clip; }
 .results th, .results td { text-align: left; vertical-align: top; padding: 11px 0; border-top: 1px solid var(--line); font-weight: 400; }
 .results th { padding-right: 20px; color: var(--muted); }
 .results td { color: #fff; }
-.bug p { margin-top: 10px; max-width: 62ch; }
-.cells { display: grid; grid-template-columns: 5.2em repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 16px; font-variant-numeric: tabular-nums; }
-.cells > * { min-height: 44px; display: flex; align-items: center; justify-content: center; }
-.cells .row-name { justify-content: flex-start; }
-.cells .cell { background: #142266; color: #fff; font-size: 1.1rem; font-weight: 600; }
-.cells .head { min-height: 26px; color: var(--sky); font-size: 0.9375rem; }
-.cells .hit { background: var(--blue); outline: 2px solid #fff; outline-offset: -2px; }
 
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 32px clamp(32px, 5vw, 80px); align-items: center; }
 .split .tech { margin-bottom: 18px; }
@@ -257,7 +250,6 @@ main { overflow-x: clip; }
   .scope-out { height: 44px; }
   .scope-names .scope-got { padding-top: 13px; }
   .skills { grid-template-columns: minmax(0, 1fr); gap: 26px; }
-  .cells { grid-template-columns: 4.1em repeat(4, minmax(0, 1fr)); gap: 4px; }
   .shots-2, .shots-3 { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

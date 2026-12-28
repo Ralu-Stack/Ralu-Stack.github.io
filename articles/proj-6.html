@@ -8,7 +8,7 @@
 <title>FPGA Logic Analyzer, Ralu Chineme</title>
 <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
 <link rel="preload" href="../fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../styles.css?v=3">
+<link rel="stylesheet" href="../styles.css?v=4">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -54,6 +54,7 @@
       <tr><th scope="row">Whole system</th><td>Counting pattern on all 8 inputs, every sample checked to be 1 more than the last. 4096 samples, 0 errors.</td></tr>
       <tr><th scope="row">Memory readout</th><td>Known pattern in memory, every byte checked after the UART. 4096 bytes, 0 errors.</td></tr>
       <tr><th scope="row">UART sender</th><td>Sent 10100101 and rebuilt the same byte from the wire.</td></tr>
+      <tr><th scope="row">Controller</th><td>Fired the trigger at a known value and checked it was the first sample saved.</td></tr>
     </table>
   </div>
 
@@ -63,12 +64,6 @@
   </figure>
 
   <div class="prose">
-    <h2>The Bug I'm Glad I Tested For</h2>
-    <p>My controller test fired the trigger when the input was 20 and then checked the first box in memory. It had 21 in it. The sample at the trigger, the one you care about most, was gone.</p>
-    <p>The controller only saved while it was in the CAPTURING state, and it takes one clock tick to get there after the trigger. By then the first sample had passed. The fix was to also save on the trigger itself:</p>
-    <pre><code>we = ((cs == CAPTURING) &amp;&amp; tick) || (cs == ARMED &amp;&amp; fire);</code></pre>
-    <p>Now box 0 holds 20, and the full-system test checks for it too.</p>
-
     <h2>Decisions I Made</h2>
     <ul>
       <li>Each part is its own module with its own test, so I could find bugs before connecting everything.</li>

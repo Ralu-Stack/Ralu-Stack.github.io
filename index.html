@@ -8,7 +8,7 @@
 <title>Ralu Chineme, Computer Engineering at UBC</title>
 <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -86,22 +86,13 @@
   </div>
 
       <div class="proof">
-        <table class="results">
-          <caption>What I Tested</caption>
-          <tr><th scope="row">Whole system</th><td>4096 samples, 0 errors</td></tr>
-          <tr><th scope="row">Memory readout</th><td>4096 bytes, 0 errors</td></tr>
-          <tr><th scope="row">UART sender</th><td>Byte rebuilt from the wire</td></tr>
-          <tr><th scope="row">Controller</th><td>Found a real bug, now fixed</td></tr>
+        <h4 id="tested">What I Tested</h4>
+        <table class="results" aria-labelledby="tested">
+          <tr><th scope="row">Whole system</th><td>4096 samples from input to UART, 0 errors</td></tr>
+          <tr><th scope="row">Memory readout</th><td>4096 bytes sent and checked, 0 errors</td></tr>
+          <tr><th scope="row">UART sender</th><td>Byte rebuilt from the wire and matched</td></tr>
+          <tr><th scope="row">Capture controller</th><td>First sample saved is the trigger itself</td></tr>
         </table>
-        <div class="bug">
-          <h4>The Bug My Testbench Caught</h4>
-          <p>The trigger fired at 20, but the first saved sample was 21. Saving only turned on after the state changed, so I made it save on the trigger too.</p>
-          <div class="cells" role="img" aria-label="Before the fix, memory started at 21. After the fix, it starts at 20, the trigger sample.">
-            <span class="head"></span><span class="head">Box 0</span><span class="head">Box 1</span><span class="head">Box 2</span><span class="head">Box 3</span>
-            <span class="row-name">Before</span><span class="cell">21</span><span class="cell">22</span><span class="cell">23</span><span class="cell">24</span>
-            <span class="row-name">After</span><span class="cell hit">20</span><span class="cell">21</span><span class="cell">22</span><span class="cell">23</span>
-          </div>
-        </div>
       </div>
     </article>
 
@@ -305,7 +296,7 @@
 
 </main>
 
-<script src="analyzer.js?v=3"></script>
-<script src="site.js?v=3"></script>
+<script src="analyzer.js?v=4"></script>
+<script src="site.js?v=4"></script>
 </body>
 </html>
