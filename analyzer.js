@@ -91,7 +91,7 @@
   scope.querySelector('.scope-names').innerHTML = names.map(function (n) { return '<li>' + n + '</li>'; }).join('') + '<li class="scope-got">received</li>';
   scope.querySelector('form').addEventListener('submit', function (e) {
     e.preventDefault();
-    var clean = input.value.replace(/[^\x21-\x7e]/g, '').slice(0, 5) || 'RALU';
+    var clean = input.value.replace(/[^\x21-\x7e]/g, '').slice(0, 5) || 'HELLO';
     input.value = clean;
     capture(clean);
   });
@@ -108,5 +108,5 @@
     var move = { ArrowLeft: -1, ArrowRight: 1, PageDown: -DIV, PageUp: DIV, Home: -1e6, End: 1e6 }[e.key];
     if (move) { e.preventDefault(); point(at + move); }
   });
-  capture('RALU');
+  capture('HELLO');
 })();
