@@ -152,7 +152,6 @@ main { overflow-x: clip; }
 .bytes svg { width: 100%; height: auto; margin-top: 12px; overflow: visible; font-size: 14px; }
 .bytes svg path { fill: none; stroke: #fff; stroke-width: 3; }
 .bytes svg .cut { stroke: #22339a; }
-.bytes svg text.bad { fill: #fff; font-weight: 700; }
 .bytes-grid { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); cursor: crosshair; touch-action: pan-y; }
 .bytes-grid i { aspect-ratio: 1; background: #142266; background-clip: content-box; padding: 1.5px; }
 .bytes-grid i.ok { background-color: #4a6bff; }

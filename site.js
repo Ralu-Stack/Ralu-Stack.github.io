@@ -88,13 +88,12 @@
 })();
 
 // My UART tests, one square per byte. run() gives the same wire and the same
-// received byte as the SystemVerilog does in simulation, with and without each bug.
+// received byte as the SystemVerilog does in simulation, with and without the bug.
 (function () {
   var box = document.querySelector('.bytes'), grid = box.querySelector('.bytes-grid'), svg = box.querySelector('svg');
   var picks = [].slice.call(box.querySelectorAll('.bytes-pick button'));
   var why = [
     'The design as it is now.',
-    'A bug I ran into and fixed.',
     'Broken on purpose, to check my test.'
   ];
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -103,9 +102,9 @@
   function run(v, bug) {
     var wire = [0], got = v;
     for (var b = 0; b < 8; b++) wire.push((v >> b) & 1);
-    wire.push(bug === 1 ? wire[8] : 1);
-    if (bug === 2) for (got = 0, b = 0; b < 8; b++) got |= ((v >> b) & 1) << (7 - b);
-    return { wire: wire, got: got, ok: got === v && wire[9] === 1, before: bug === 1 && v ? (v - 1) >> 7 : 1 };
+    wire.push(1);
+    if (bug) for (got = 0, b = 0; b < 8; b++) got |= ((v >> b) & 1) << (7 - b);
+    return { wire: wire, got: got, ok: got === v };
   }
   window.uartRun = run;
   function hex(v) { return (v < 16 ? '0' : '') + v.toString(16).toUpperCase(); }
@@ -116,14 +115,14 @@
     cells[at].classList.remove('at');
     at = Math.max(0, Math.min(255, v));
     cells[at].classList.add('at');
-    var r = run(at, bug), y = function (b) { return b ? 16 : 60; }, W = 52, L = 20, d = 'M0 ' + y(r.before) + 'H' + L, s = '';
+    var r = run(at, bug), y = function (b) { return b ? 16 : 60; }, W = 52, L = 20, d = 'M0 16H' + L, s = '';
     r.wire.forEach(function (b, i) {
-      var x = L + i * W, bad = i === 9 && !b;
-      s += '<line class="cut" x1="' + x + '" x2="' + x + '" y1="4" y2="72"/><text text-anchor="middle" x="' + (x + W / 2) + '" y="98"' + (bad ? ' class="bad"' : '') + '>' + (i === 0 ? 'start' : i === 9 ? 'stop' : b) + '</text>';
+      var x = L + i * W;
+      s += '<line class="cut" x1="' + x + '" x2="' + x + '" y1="4" y2="72"/><text text-anchor="middle" x="' + (x + W / 2) + '" y="98">' + (i === 0 ? 'start' : i === 9 ? 'stop' : b) + '</text>';
       d += 'V' + y(b) + 'H' + (x + W);
     });
     svg.innerHTML = s + '<path d="' + d + 'H560"/>';
-    var say = 'Sent ' + hex(at) + ', ' + (r.wire[9] ? 'got ' + hex(r.got) : 'bad stop bit');
+    var say = 'Sent ' + hex(at) + ', got ' + hex(r.got);
     box.querySelector('.bytes-say').textContent = say;
     grid.setAttribute('aria-valuenow', at);
     grid.setAttribute('aria-valuetext', say + (r.ok ? ', passed' : ', failed'));
