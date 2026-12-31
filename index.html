@@ -96,28 +96,6 @@
       </div>
     </article>
 
-    <article class="project split">
-      <div>
-        <h3>8-Bit CPU</h3>
-        <p class="tech">SystemVerilog, Quartus Prime, DE10-Lite</p>
-        <p>A CPU with a 4-register file, 128 bytes of memory and an ALU that adds, subtracts, multiplies and ANDs.</p>
-        <p>I tracked down wrong multiplexer sources and bit-width bugs, then got it running on the board. To prove it, I ran a program that computes 5! and read the answer off the displays.</p>
-      </div>
-      <div class="demo cpu" role="group" aria-label="5 factorial on the CPU's display">
-        <div class="cpu-row">
-          <svg class="digits" viewBox="0 0 150 124" aria-hidden="true"></svg>
-          <div>
-            <p class="cpu-sum" aria-live="polite"></p>
-            <p class="demo-note">The board shows numbers in hex, so 120 reads as 78.</p>
-          </div>
-        </div>
-        <div class="demo-foot">
-          <button class="btn btn-solid" type="button">Next step</button>
-          <ol class="steps" aria-hidden="true"></ol>
-        </div>
-      </div>
-    </article>
-
     <article class="project">
       <div class="project-top">
         <div>
@@ -146,6 +124,28 @@
         <div>
           <div class="bytes-grid" tabindex="0" role="slider" aria-label="Byte" aria-valuemin="0" aria-valuemax="255" aria-valuenow="66"></div>
           <p class="demo-note">One square per byte. Blue passed, white failed. A browser copy of my simulation results.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="project split">
+      <div>
+        <h3>8-Bit CPU</h3>
+        <p class="tech">SystemVerilog, Quartus Prime, DE10-Lite</p>
+        <p>A CPU with a 4-register file, 128 bytes of memory and an ALU that adds, subtracts, multiplies and ANDs.</p>
+        <p>I tracked down wrong multiplexer sources and bit-width bugs, then got it running on the board. To prove it, I ran a program that computes 5! and read the answer off the displays.</p>
+      </div>
+      <div class="demo cpu" role="group" aria-label="5 factorial on the CPU's display">
+        <div class="cpu-row">
+          <svg class="digits" viewBox="0 0 150 124" aria-hidden="true"></svg>
+          <div>
+            <p class="cpu-sum" aria-live="polite"></p>
+            <p class="demo-note">The board shows numbers in hex, so 120 reads as 78.</p>
+          </div>
+        </div>
+        <div class="demo-foot">
+          <button class="btn btn-solid" type="button">Next step</button>
+          <ol class="steps" aria-hidden="true"></ol>
         </div>
       </div>
     </article>
