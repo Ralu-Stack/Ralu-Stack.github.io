@@ -87,35 +87,85 @@
   show();
 })();
 
-// What a UART receiver reads when its clock runs a bit fast or slow.
-// It times every read from the start bit, so the error adds up along the byte.
+// My UART tests, one square per byte. run() gives the same wire and the same
+// received byte as the SystemVerilog does in simulation, with and without each bug.
 (function () {
-  var box = document.querySelector('.drift'), slider = box.querySelector('input'), svg = box.querySelector('svg');
-  var bits = [0, 1, 0, 1, 0, 0, 1, 0];
-  var frame = [0].concat(bits, 1), names = ['start', '0', '1', '2', '3', '4', '5', '6', '7', 'stop'];
-  var W = 52, LEFT = 20;
-  function level(t) { return t < 0 || t >= frame.length ? 1 : frame[Math.floor(t)]; }
-  function show() {
-    var off = +slider.value, y = function (v) { return v ? 26 : 74; }, s = '', d = 'M0 26H' + LEFT, got = [];
-    frame.forEach(function (v, i) {
-      var x = LEFT + i * W;
-      s += '<line class="cut" x1="' + x + '" x2="' + x + '" y1="14" y2="88"/><text text-anchor="middle" x="' + (x + W / 2) + '" y="112">' + names[i] + '</text>';
-      d += 'V' + y(v) + 'H' + (x + W);
-    });
-    s += '<path class="wire" d="' + d + 'V26H560"/>';
-    for (var i = 0; i < frame.length; i++) {
-      var t = (i + 0.5) * (1 + off / 100), v = level(t), x = LEFT + t * W;
-      got.push(v);
-      s += '<g' + (Math.floor(t) !== i ? ' class="bad"' : '') + '><line class="read" x1="' + x + '" x2="' + x + '" y1="14" y2="88"/><circle cx="' + x + '" cy="' + y(v) + '" r="6"/></g>';
-    }
-    svg.innerHTML = s;
-    var right = got.slice(1, 9).every(function (v, i) { return v === bits[i]; });
-    var stopOk = got[9] === 1;
-    box.querySelector('output').textContent = off === 0 ? 'none' : Math.abs(off) + '% too ' + (off > 0 ? 'slow' : 'fast');
-    box.querySelector('.drift-say').textContent = right && stopOk ? 'Byte read correctly' :
-      stopOk ? 'Wrong byte, and nothing noticed' :
-      (right ? 'Good byte rejected' : 'Wrong byte, caught') + ': the stop bit is missing';
+  var box = document.querySelector('.bytes'), grid = box.querySelector('.bytes-grid'), svg = box.querySelector('svg');
+  var picks = [].slice.call(box.querySelectorAll('.bytes-pick button'));
+  var why = [
+    'The design as it is now.',
+    'A bug I ran into and fixed.',
+    'Broken on purpose, to check my test.'
+  ];
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var bug = 0, at = 66, timer = 0, cells = [];
+
+  function run(v, bug) {
+    var wire = [0], got = v;
+    for (var b = 0; b < 8; b++) wire.push((v >> b) & 1);
+    wire.push(bug === 1 ? wire[8] : 1);
+    if (bug === 2) for (got = 0, b = 0; b < 8; b++) got |= ((v >> b) & 1) << (7 - b);
+    return { wire: wire, got: got, ok: got === v && wire[9] === 1, before: bug === 1 && v ? (v - 1) >> 7 : 1 };
   }
-  slider.addEventListener('input', show);
-  show();
+  window.uartRun = run;
+  function hex(v) { return (v < 16 ? '0' : '') + v.toString(16).toUpperCase(); }
+
+  for (var i = 0; i < 256; i++) cells.push(grid.appendChild(document.createElement('i')));
+
+  function point(v) {
+    cells[at].classList.remove('at');
+    at = Math.max(0, Math.min(255, v));
+    cells[at].classList.add('at');
+    var r = run(at, bug), y = function (b) { return b ? 16 : 60; }, W = 52, L = 20, d = 'M0 ' + y(r.before) + 'H' + L, s = '';
+    r.wire.forEach(function (b, i) {
+      var x = L + i * W, bad = i === 9 && !b;
+      s += '<line class="cut" x1="' + x + '" x2="' + x + '" y1="4" y2="72"/><text text-anchor="middle" x="' + (x + W / 2) + '" y="98"' + (bad ? ' class="bad"' : '') + '>' + (i === 0 ? 'start' : i === 9 ? 'stop' : b) + '</text>';
+      d += 'V' + y(b) + 'H' + (x + W);
+    });
+    svg.innerHTML = s + '<path d="' + d + 'H560"/>';
+    var say = 'Sent ' + hex(at) + ', ' + (r.wire[9] ? 'got ' + hex(r.got) : 'bad stop bit');
+    box.querySelector('.bytes-say').textContent = say;
+    grid.setAttribute('aria-valuenow', at);
+    grid.setAttribute('aria-valuetext', say + (r.ok ? ', passed' : ', failed'));
+  }
+
+  function count(n) { box.querySelector('b').textContent = n; }
+  function test(which) {
+    cancelAnimationFrame(timer);
+    bug = which;
+    picks.forEach(function (p, i) { p.setAttribute('aria-pressed', i === bug); });
+    box.querySelector('.bytes-why').textContent = why[bug];
+    var done = 0, passed = 0, from = 0;
+    cells.forEach(function (c) { c.className = ''; });
+    point(at);
+    function step(now) {
+      from = from || now;
+      var upto = calm ? 256 : Math.min(256, Math.ceil((now - from) / 1100 * 256));
+      for (; done < upto; done++) {
+        var ok = run(done, bug).ok;
+        passed += ok;
+        cells[done].classList.add(ok ? 'ok' : 'no');
+      }
+      count(passed);
+      if (done < 256) timer = requestAnimationFrame(step);
+    }
+    timer = requestAnimationFrame(step);
+  }
+
+  picks.forEach(function (p, i) { p.addEventListener('click', function () { test(i); }); });
+  function hit(e) {
+    var r = grid.getBoundingClientRect();
+    var c = Math.max(0, Math.min(15, Math.floor((e.clientX - r.left) / r.width * 16)));
+    var w = Math.max(0, Math.min(15, Math.floor((e.clientY - r.top) / r.height * 16)));
+    point(w * 16 + c);
+  }
+  grid.addEventListener('pointermove', hit);
+  grid.addEventListener('pointerdown', hit);
+  grid.addEventListener('keydown', function (e) {
+    var go = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -16, ArrowDown: 16 }[e.key];
+    if (!go) return;
+    e.preventDefault();
+    if (at + go >= 0 && at + go < 256) point(at + go);
+  });
+  test(0);
 })();
