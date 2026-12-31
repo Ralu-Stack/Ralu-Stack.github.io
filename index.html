@@ -121,16 +121,17 @@
     <article class="project split">
       <div>
         <h3>UART Verification</h3>
-        <p class="tech">SystemVerilog, up next</p>
-        <p>My next project is a full UART, transmitter and receiver, that I'll prove works even when the input is bad.</p>
-        <p>The testbench will send thousands of random bytes and check them itself, with assertions that flag a broken rule right away. Then I'll flip bits, remove stop bits and shift the speed to measure where it fails.</p>
+        <p class="tech">SystemVerilog, Icarus Verilog</p>
+        <p>A UART transmitter and receiver that send bytes over a single wire. My tests check all 256 possible bytes, plus noise and bad stop bits.</p>
+        <p>They also caught a real bug: a missing default case made the stop bit wrong on exactly half the bytes. It works in simulation, and next I want to run it on my board.</p>
+        <p class="links"><a href="https://github.com/Ralu-Stack/uart-verification" target="_blank" rel="noopener noreferrer">Code on GitHub</a></p>
       </div>
       <div class="demo drift" role="group" aria-label="UART speed mismatch demo">
         <p class="drift-say" aria-live="polite"></p>
         <svg viewBox="0 0 560 128" aria-hidden="true"></svg>
         <label for="skew"><span>Receiver speed mismatch</span> <output for="skew"></output></label>
         <input id="skew" type="range" min="-10" max="10" step="0.5" value="0">
-        <p class="demo-note">Each dot is where the receiver reads the wire. This is the ideal math. The real limit is what I'll measure.</p>
+        <p class="demo-note">Each dot is where the receiver reads the wire. This is the ideal math. I haven't measured it on my design yet.</p>
       </div>
     </article>
 
@@ -297,6 +298,6 @@
 </main>
 
 <script src="analyzer.js?v=4"></script>
-<script src="site.js?v=4"></script>
+<script src="site.js?v=5"></script>
 </body>
 </html>

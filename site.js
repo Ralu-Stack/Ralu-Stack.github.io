@@ -91,9 +91,9 @@
 // It times every read from the start bit, so the error adds up along the byte.
 (function () {
   var box = document.querySelector('.drift'), slider = box.querySelector('input'), svg = box.querySelector('svg');
-  var bits = [0, 1, 0, 1, 0, 0, 1, 0], ones = bits.reduce(function (a, b) { return a + b; });
-  var frame = [0].concat(bits, ones % 2, 1), names = ['start', '0', '1', '2', '3', '4', '5', '6', '7', 'parity', 'stop'];
-  var W = 47, LEFT = 20;
+  var bits = [0, 1, 0, 1, 0, 0, 1, 0];
+  var frame = [0].concat(bits, 1), names = ['start', '0', '1', '2', '3', '4', '5', '6', '7', 'stop'];
+  var W = 52, LEFT = 20;
   function level(t) { return t < 0 || t >= frame.length ? 1 : frame[Math.floor(t)]; }
   function show() {
     var off = +slider.value, y = function (v) { return v ? 26 : 74; }, s = '', d = 'M0 26H' + LEFT, got = [];
@@ -110,11 +110,11 @@
     }
     svg.innerHTML = s;
     var right = got.slice(1, 9).every(function (v, i) { return v === bits[i]; });
-    var parityOk = got.slice(1, 9).reduce(function (a, b) { return a + b; }) % 2 === got[9], stopOk = got[10] === 1;
+    var stopOk = got[9] === 1;
     box.querySelector('output').textContent = off === 0 ? 'none' : Math.abs(off) + '% too ' + (off > 0 ? 'slow' : 'fast');
-    box.querySelector('.drift-say').textContent = right && parityOk && stopOk ? 'Byte read correctly' :
-      parityOk && stopOk ? 'Wrong byte, and nothing noticed' :
-      (right ? 'Good byte rejected' : 'Wrong byte, caught') + (parityOk ? ': the stop bit is missing' : ' by the parity check');
+    box.querySelector('.drift-say').textContent = right && stopOk ? 'Byte read correctly' :
+      stopOk ? 'Wrong byte, and nothing noticed' :
+      (right ? 'Good byte rejected' : 'Wrong byte, caught') + ': the stop bit is missing';
   }
   slider.addEventListener('input', show);
   show();
